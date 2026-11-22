@@ -1,0 +1,18 @@
+[Unit]
+Description=Commands run by coding agents (dev servers, builds, tests, browsers)
+Documentation=man:systemd.resource-control(5)
+# Filled by ~/.local/bin/agent-run (Claude Code's CLAUDE_CODE_SHELL_PREFIX) and ~/.local/bin/e2e-run.
+# Child slices (agents-e2e.slice) share these limits.
+
+[Slice]
+# Under contention the desktop gets four times the CPU share of agent commands.
+CPUWeight=25
+IOWeight=25
+# Never more than 12 of the 16 threads, so the desktop always keeps a quarter of the CPU.
+CPUQuota=1200%
+# Above 12G agent commands slow down and go to swap; at 16G the kernel kills the biggest one.
+MemoryHigh=12G
+MemoryMax=16G
+# If this slice thrashes for 20s, systemd-oomd stops its worst scope instead of the desktop freezing.
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=60%

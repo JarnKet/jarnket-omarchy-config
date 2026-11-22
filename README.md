@@ -230,6 +230,13 @@ stay installed.
   Code sessions left idle for 12 hours (sooner when memory is short; sleep doesn't
   count). Busy, waiting and on-screen sessions, and ones running something, are left
   alone. Resume them from its panel, or turn this off there.
+- **Coding agents can't freeze the laptop.** Every shell command Claude Code runs
+  goes into `agents.slice` (T14s: at most 12 of 16 threads, desktop first, 12G soft
+  and 16G hard memory) through `agent-run`. Local E2E runs go through `e2e-run`:
+  one at a time, 6G each, and it stops the servers a run leaves behind. To turn it
+  on, add `"env": {"CLAUDE_CODE_SHELL_PREFIX": "<home>/.local/bin/agent-run"}` and a
+  `PreToolUse` hook (matcher `Bash|Monitor`) running `~/.claude/hooks/e2e-guard.sh`
+  to `~/.claude/settings.json`.
 - Plugins install at their newest versions. If one breaks after an Omarchy
   update, `--pinned` gets the versions this was tested with, or
   `omarchy plugin update` gets the fixes.

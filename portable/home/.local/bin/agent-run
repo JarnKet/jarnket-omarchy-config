@@ -1,0 +1,26 @@
+#!/bin/bash
+# agent-run: Claude Code's CLAUDE_CODE_SHELL_PREFIX (set in ~/.claude/settings.json "env").
+#
+# Runs every shell command an agent sends (and everything it starts: dev servers, builds,
+# test runners, browsers) in agents.slice, which caps CPU and memory and gives the desktop
+# priority (~/.config/systemd/user/agents.slice). A heavy command then slows down instead
+# of freezing the laptop.
+#
+# Claude Code passes the whole command as one argument; more than one is run as argv.
+# Without a user systemd (ssh, container) or when already inside agents.slice, the command
+# runs unchanged.
+
+run() {
+  if [ $# -eq 1 ]; then exec /bin/bash -c "$1"; else exec "$@"; fi
+}
+
+case "$(cat /proc/self/cgroup 2>/dev/null)" in
+  */agents.slice/*) run "$@" ;;
+esac
+[ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/private" ] || run "$@"
+command -v systemd-run >/dev/null 2>&1 || run "$@"
+
+if [ $# -eq 1 ]; then
+  exec systemd-run --user --scope --quiet --collect --slice=agents.slice -- /bin/bash -c "$1"
+fi
+exec systemd-run --user --scope --quiet --collect --slice=agents.slice -- "$@"

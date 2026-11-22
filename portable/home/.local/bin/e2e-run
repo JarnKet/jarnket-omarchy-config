@@ -1,0 +1,64 @@
+#!/bin/bash
+# e2e-run: run a local E2E / real-browser test command safely on a shared laptop.
+#
+#   e2e-run <command...>     e.g.  e2e-run pnpm exec playwright test e2e/auth.spec.ts
+#
+# - One run at a time on this machine: a second run waits for the first (E2E_RUN_WAIT
+#   seconds, default 600), then gives up with exit 75.
+# - Its own scope in agents-e2e.slice (inside agents.slice), capped at E2E_RUN_MEMORY
+#   (default 6G), so one stack cannot take the memory every other agent needs.
+# - When the command ends, everything it started and left running (dev servers, wrangler,
+#   workerd, browsers) is stopped, so the next run finds its ports free.
+#
+# A Claude Code hook (~/.claude/hooks/e2e-guard.sh) refuses `playwright test`, `test:e2e`
+# and `test:smoke` commands that do not go through e2e-run.
+set -u
+
+if [ $# -eq 0 ]; then
+  sed -n '2,17s/^# \{0,1\}//p' "$0"
+  exit 2
+fi
+
+rt="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+lock="$rt/e2e-run.lock"
+owner="$rt/e2e-run.owner"
+wait_s="${E2E_RUN_WAIT:-600}"
+mem="${E2E_RUN_MEMORY:-6G}"
+unit="e2e-run-$$"
+
+exec 9>"$lock"
+if ! flock -n 9; then
+  echo "e2e-run: another E2E run is using the machine: $(cat "$owner" 2>/dev/null || echo unknown)" >&2
+  echo "e2e-run: waiting up to ${wait_s}s for it to finish..." >&2
+  if ! flock -w "$wait_s" 9; then
+    echo "e2e-run: still busy after ${wait_s}s; try again later." >&2
+    exit 75
+  fi
+fi
+printf '%s  pid %s  in %s  %s\n' "$(date '+%F %T')" "$$" "$PWD" "$*" >"$owner"
+
+if [ ! -S "$rt/systemd/private" ] || ! command -v systemd-run >/dev/null 2>&1; then
+  # No user systemd: still one at a time, but no cap and no cleanup.
+  "$@" 9>&-
+  rc=$?
+  rm -f "$owner"
+  exit $rc
+fi
+
+cleanup() {
+  left=$(systemctl --user show -p TasksCurrent --value "$unit.scope" 2>/dev/null)
+  case "$left" in
+    '' | 0 | '[not set]') ;;
+    *) echo "e2e-run: stopping $left process(es) the run left behind" >&2 ;;
+  esac
+  systemctl --user stop "$unit.scope" >/dev/null 2>&1
+  rm -f "$owner"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+systemd-run --user --scope --quiet --collect --unit="$unit" --slice=agents-e2e.slice \
+  -p MemoryMax="$mem" -p MemorySwapMax=1G -- "$@" 9>&-
+exit $?
