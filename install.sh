@@ -730,6 +730,19 @@ step_services() {
     fi
   fi
 
+  # On battery: Voxtype off and the eDP vibrance shader off (~1.5 W); back on with AC.
+  if [[ -f $HOME/.config/systemd/user/battery-saver-guard.service ]]; then
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    if systemctl --user is-enabled -q battery-saver-guard.service 2>/dev/null; then
+      ok "battery-saver-guard already on"
+    elif run systemctl --user enable --now battery-saver-guard.service >/dev/null 2>&1; then
+      record services-enabled battery-saver-guard.service
+      ok "battery-saver-guard on (Voxtype and screen shader off on battery)"
+    else
+      problem "couldn't start battery-saver-guard"
+    fi
+  fi
+
   # Stops Claude Code sessions left idle and eases memory pressure every 5 min while awake.
   if [[ -f $HOME/.config/systemd/user/memory-keeper.timer ]]; then
     systemctl --user daemon-reload >/dev/null 2>&1 || true

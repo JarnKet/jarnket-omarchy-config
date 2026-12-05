@@ -1,0 +1,11 @@
+[Unit]
+Description=Battery saver: Voxtype and eDP shader off on battery, on with AC
+After=voxtype.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/battery-saver-guard
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

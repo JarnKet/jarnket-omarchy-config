@@ -79,3 +79,6 @@ device	.config/hypr/shaders/edp-vibrance.glsl
 
 personal	.config/omarchy/branding/screensaver.txt
 portable	.config/omarchy/icons
+device	.local/bin/battery-saver-guard
+device	.config/systemd/user/battery-saver-guard.service
+portable	.config/mpv/mpv.conf

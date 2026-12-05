@@ -29,25 +29,8 @@
           "alwaysShow": true,
           "id": "ashuttl.linecast",
           "pills": [
-            "weather",
-            "sunshine"
+            "weather"
           ]
-        },
-        {
-          "cities": [
-            {
-              "name": "Vientiane",
-              "people": [
-                "@jarnket"
-              ],
-              "zone": "Asia/Vientiane"
-            }
-          ],
-          "id": "omarchy.elsewhen",
-          "units": "C"
-        },
-        {
-          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.system-update"
@@ -70,18 +53,6 @@
           "id": "omarchy.workspaces"
         },
         {
-          "id": "shadowone.memory-keeper"
-        },
-        {
-          "id": "shadowone.disk-keeper"
-        },
-        {
-          "id": "omarchy.agents"
-        },
-        {
-          "id": "shadowone.ask-claude"
-        },
-        {
           "id": "io.github.tymurbogach.hardwarchy"
         }
       ],
@@ -93,14 +64,26 @@
           "id": "wian47.removable-drives"
         },
         {
-          "id": "roymelgarv.omarchy-downloads"
-        },
-        {
           "id": "io.github.arikisonfire.bar-folder",
           "widgetSettings": {
             "gigasolo.omavoice": {
               "enabled": false,
               "previousAudioSource": "alsa_input.pci-0000_c3_00.6.HiFi__Mic1__source"
+            },
+            "io.github.grichard99.omaproton-vpn": {
+              "watchIntervalSec": 30
+            },
+            "omarchy.elsewhen": {
+              "cities": [
+                {
+                  "name": "Vientiane",
+                  "people": [
+                    "@jarnket"
+                  ],
+                  "zone": "Asia/Vientiane"
+                }
+              ],
+              "units": "C"
             }
           },
           "widgets": [
@@ -109,11 +92,19 @@
             "gigasolo.omavoice",
             "davedes.omadoctor",
             "omaplug",
-            "segersb.omarchy-printers"
+            "segersb.omarchy-printers",
+            "shadowone.memory-keeper",
+            "shadowone.disk-keeper",
+            "omarchy.agents",
+            "shadowone.ask-claude",
+            "omarchy.elsewhen",
+            "roymelgarv.omarchy-downloads",
+            "io.github.twiking.omasettings",
+            "crmne.hyprmoncfg",
+            "io.github.grichard99.omaproton-vpn",
+            "io.github.imargorsi.hotspot",
+            "ilysorc.pointer-feel"
           ]
-        },
-        {
-          "id": "io.github.twiking.omasettings"
         },
         {
           "id": "omarchy.camera"
@@ -122,23 +113,19 @@
           "id": "omarchy.mv7plus"
         },
         {
-          "id": "ssupt.audio-control"
+          "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "crmne.hyprmoncfg"
+          "id": "ssupt.audio-control"
         },
         {
           "id": "ssupt.bluetooth-audio"
         },
         {
-          "id": "io.github.grichard99.omaproton-vpn",
-          "watchIntervalSec": 30
-        },
-        {
           "id": "omarchy.network"
         },
         {
-          "id": "io.github.imargorsi.hotspot"
+          "id": "omarchy-watts"
         },
         {
           "id": "omarchy.power"
@@ -180,8 +167,8 @@
     "visibility": "hidden"
   },
   "idle": {
-    "lock": 1800,
-    "screensaver": 1770
+    "lock": 300,
+    "screensaver": 0
   },
   "plugins": [
     {

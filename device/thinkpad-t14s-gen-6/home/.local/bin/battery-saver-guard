@@ -1,0 +1,20 @@
+#!/bin/bash
+# On battery: stop Voxtype and turn off the eDP vibrance shader (~1.5 W).
+# On AC: start Voxtype and turn the shader back on.
+# Follows UPower OnBattery, the same signal the Omarchy shell uses.
+# ~/.config/hypr/monitors.lua makes the same shader choice at config load.
+SHADER="$HOME/.config/hypr/shaders/edp-vibrance.glsl"
+apply() {
+  if [[ $(busctl get-property org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower OnBattery 2>/dev/null) == "b true" ]]; then
+    systemctl --user stop voxtype.service
+    [[ -f $SHADER ]] && hyprctl eval 'hl.config({ decoration = { screen_shader = "" } })' >/dev/null
+  else
+    systemctl --user start voxtype.service
+    [[ -f $SHADER ]] && hyprctl eval "hl.config({ decoration = { screen_shader = \"$SHADER\" } })" >/dev/null
+  fi
+}
+apply
+gdbus monitor --system --dest org.freedesktop.UPower --object-path /org/freedesktop/UPower |
+  while IFS= read -r line; do
+    [[ $line == *OnBattery* ]] && apply
+  done
