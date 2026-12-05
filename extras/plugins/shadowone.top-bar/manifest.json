@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "shadowone.top-bar",
   "name": "Top Bar",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "shadowone",
   "license": "MIT",
   "description": "A second bar on the edge opposite the Omarchy bar that hosts third-party bar widgets. Drag widgets between the bars, or manage it with omarchy-topbar.",

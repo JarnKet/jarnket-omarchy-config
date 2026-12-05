@@ -10,6 +10,12 @@ set -e
 # leaves this marker (or create it by hand).
 [[ -e $HOME/.local/state/omarchy/thinkpad-boot-logo ]] || exit 0
 
+# Omarchy 4.6 replaced Plymouth and SDDM with its own boot splash and greetd
+# login screen, which draw the Omarchy logo in code and take only the theme's
+# colors (applied by omarchy-theme-set on every theme change). Nothing to put
+# back there.
+command -v omarchy-plymouth-set-by-theme >/dev/null || exit 0
+
 theme=thinkpad
 
 if [[ $(omarchy-plymouth-current) != "$theme" ]]; then

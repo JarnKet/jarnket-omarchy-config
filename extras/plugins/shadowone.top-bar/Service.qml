@@ -46,6 +46,45 @@ Item {
   property var settingsById: ({})
   property bool requestedTransparent: false
 
+  // Omarchy 4.6 compiles a third-party widget's component only while the
+  // widget sits on the Omarchy bar; everywhere else the registry carries its
+  // metadata with a null component. Widgets placed here are compiled by the
+  // top bar itself, from the entry point in the widget's own manifest, and
+  // kept per id so both screens share one Component.
+  property var ownComponents: ({})
+
+  function ensureOwnComponent(id, sourceDir, manifestText) {
+    if (!id || ownComponents[id]) return
+    var parsed = null
+    try { parsed = JSON.parse(manifestText) } catch (e) { return }
+    var entry = parsed && parsed.entryPoints ? String(parsed.entryPoints.barWidget || "") : ""
+    if (!entry || entry.indexOf("..") !== -1 || entry.charAt(0) === "/") return
+    if (String(parsed.id || "") !== id) return
+    var url = "file://" + sourceDir + "/" + entry
+    var comp = Qt.createComponent(url, Component.Asynchronous)
+    var record = { url: url, component: null }
+    var next = ({})
+    for (var k in ownComponents) next[k] = ownComponents[k]
+    next[id] = record
+    ownComponents = next
+    function finalize() {
+      if (comp.status === Component.Loading) return
+      if (ownComponents[id] !== record) { comp.destroy(); return }
+      var done = ({})
+      for (var j in ownComponents) done[j] = ownComponents[j]
+      if (comp.status === Component.Ready) {
+        done[id] = { url: url, component: comp }
+      } else {
+        console.warn("top-bar: widget " + id + " failed: " + comp.errorString())
+        delete done[id]
+        comp.destroy()
+      }
+      ownComponents = done
+    }
+    if (comp.status === Component.Loading) comp.statusChanged.connect(finalize)
+    else finalize()
+  }
+
   readonly property bool hasWidgets: leftIds.length + centerIds.length + rightIds.length > 0
   readonly property var mainBarState: shell ? shell.bar : null
   readonly property string mainPosition: mainBarState ? String(mainBarState.position || "top") : "top"
@@ -409,7 +448,9 @@ Item {
     api.barSize = Qt.binding(function() { return root.barSize })
     api.transparent = Qt.binding(function() { return root.transparent })
     api.foregroundAnimationEnabled = Qt.binding(function() { return root.foregroundAnimationEnabled })
-    api.centerSectionRevealHeld = false
+    // 4.5 had centerSectionRevealHeld; 4.6 has barHidden and sessionLocked.
+    if ("centerSectionRevealHeld" in api) api.centerSectionRevealHeld = false
+    if ("barHidden" in api) api.barHidden = Qt.binding(function() { return root.barHidden })
     syncPluginBarApiObjects(api)
   }
 
@@ -442,8 +483,7 @@ Item {
       _moduleWidgets: function(requestedId) {
         return String(requestedId || "") === id ? root.moduleWidgets(id) : []
       },
-      _run: function(command) { root.run(command) },
-      _setCenterHoverRevealSuppressed: function(value) { }
+      _run: function(command) { root.run(command) }
     })
     if (!api) return null
     bindPluginBarApi(api)
@@ -1167,13 +1207,8 @@ Item {
     // Mapped while it has widgets, or while a widget is dragged toward it so
     // an empty top bar can still take a drop. Hiding the Omarchy bar parks
     // this one off its edge too, the way the Omarchy bar parks itself.
-    visible: (root.hasWidgets || (dragHere && root.extDragId !== "")) && !remapGuard.remapping
+    visible: (root.hasWidgets || (dragHere && root.extDragId !== ""))
     exclusionMode: root.barHidden || !root.hasWidgets ? ExclusionMode.Ignore : ExclusionMode.Auto
-
-    ScreenMoveRemap {
-      id: remapGuard
-      window: barWindow
-    }
 
     margins {
       top: root.barHidden && root.position === "top" ? -root.barSize : 0
@@ -1426,12 +1461,27 @@ Item {
 
     // Re-read when the registry snapshot changes; Loader ignores an
     // unchanged component, so a refresh never rebuilds the widget.
-    readonly property var registryComponent: {
+    readonly property var registryEntry: {
       var widgets = root.barWidgetRegistry ? root.barWidgetRegistry.widgets : null
       var entry = widgets && moduleName ? widgets[moduleName] : null
-      if (!entry || !entry.component) return null
-      if (entry.metadata && entry.metadata.firstParty === true) return null
-      return entry.component
+      if (!entry || (entry.metadata && entry.metadata.firstParty === true)) return null
+      return entry
+    }
+    // The shell's component when it compiled one, else the top bar's own.
+    readonly property var registryComponent: {
+      if (!registryEntry) return null
+      if (registryEntry.component) return registryEntry.component
+      var own = root.ownComponents[moduleName]
+      return own && own.component ? own.component : null
+    }
+    readonly property string ownSourceDir: registryEntry && !registryEntry.component
+      && registryEntry.metadata ? String(registryEntry.metadata.sourceDir || "") : ""
+
+    FileView {
+      path: slot.ownSourceDir !== "" && !root.ownComponents[slot.moduleName]
+        ? slot.ownSourceDir + "/manifest.json" : ""
+      printErrors: false
+      onLoaded: root.ensureOwnComponent(slot.moduleName, slot.ownSourceDir, text())
     }
     readonly property var activeItem: loader.item
     readonly property string settingsKey: JSON.stringify(root.settingsById[moduleName] || {})

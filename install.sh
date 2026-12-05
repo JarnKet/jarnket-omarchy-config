@@ -665,6 +665,12 @@ step_theme() {
   fi
 
   if ((BOOT_LOGO)); then
+    if ! command -v omarchy-plymouth-set-by-theme >/dev/null; then
+      # Omarchy 4.6+: omarchy-splash and greetd draw their own logo and take the
+      # theme's colors (splash_* keys) on every theme change.
+      info "Omarchy 4.6+ draws its own boot/login logo; the theme's colors already apply there."
+      return 0
+    fi
     need_sudo
     info "putting the ThinkPad logo on the boot and login screens (rebuilds the initramfs)"
     run omarchy plymouth set by theme "$THEME_NAME" || problem "boot logo didn't apply"
