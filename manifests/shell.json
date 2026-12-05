@@ -105,21 +105,18 @@
           },
           "widgets": [
             "omaconnect",
-            "io.github.i12bp8.netneighbors",
-            "shady.wireless-display-cast",
             "bredda.localsend",
             "gigasolo.omavoice",
-            "io.github.07dcolem.target-boot",
-            "melonamin.flare",
             "davedes.omadoctor",
             "omaplug",
-            "segersb.omarchy-printers",
-            "akshar.radio-atlas",
-            "io.github.kristoferlund.webcam"
+            "segersb.omarchy-printers"
           ]
         },
         {
           "id": "io.github.twiking.omasettings"
+        },
+        {
+          "id": "omarchy.camera"
         },
         {
           "id": "omarchy.mv7plus"
@@ -177,10 +174,9 @@
       "io.github.lgse.Strata",
       "com.microsoft.VSCode",
       "herdr-app",
-      "com.anthropic.Claude",
-      "OpenIDEA"
+      "com.anthropic.Claude"
     ],
-    "position": "right",
+    "position": "bottom",
     "visibility": "hidden"
   },
   "idle": {
@@ -198,16 +194,10 @@
       "id": "rblalock.panel-notes"
     },
     {
-      "id": "akshar.radio-atlas"
-    },
-    {
       "id": "segersb.omarchy-printers"
     },
     {
       "id": "omaplug"
-    },
-    {
-      "id": "io.github.kristoferlund.webcam"
     },
     {
       "id": "bobbynicholas.omaland"
