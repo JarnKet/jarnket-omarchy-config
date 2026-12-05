@@ -1,0 +1,183 @@
+diff --git i/setup.py w/setup.py
+index 32c35c1..c258c92 100644
+--- i/setup.py
++++ w/setup.py
+@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
+ PLUGIN_ID = "ilysorc.pointer-feel"
+ PACKAGES = ("python", "git", "coreutils", "gcc", "make", "cmake", "pkgconf", "polkit")
+ MODULES = ("windows-pointer-linux.so", "pointer-feel-mac.so")
+-SUPPORTED = ("0.56.2",)
++SUPPORTED = ("0.56.2", "0.57.2")  # 0.57.2: local port (IPC::Socket1 hyprctl API)
+ INPUT_MARKER = '-- Pointer Feel preferences (managed by the bar panel).\n'
+ INPUT_ROUTE = 'dofile(os.getenv("HOME") .. "/.config/hypr/pointer-feel.lua")'
+ START_MARKER = '-- Restore the saved Pointer Feel profile.\n'
+diff --git i/src/mac_plugin.cpp w/src/mac_plugin.cpp
+index f238be4..4be6816 100644
+--- i/src/mac_plugin.cpp
++++ w/src/mac_plugin.cpp
+@@ -21,7 +21,7 @@
+ namespace {
+ HANDLE handle = nullptr;
+ CFunctionHook* hook = nullptr;
+-SP<SHyprCtlCommand> command;
++SP<IPC::Socket1::SCommand> command;
+ SP<Config::Values::CStringValue> trackingOption;
+ CHyprSignalListener reloadListener;
+ int tracking = 4;
+@@ -84,10 +84,10 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE pluginHandle) {
+     if (Config::mgr()->type() == Config::CONFIG_LUA &&
+         !HyprlandAPI::addLuaFunction(handle, "pointer_feel_mac", "loaded", luaLoaded))
+         fail("Could not register the Lua namespace.");
+-    command = HyprlandAPI::registerHyprCtlCommand(handle, SHyprCtlCommand{
++    command = HyprlandAPI::registerHyprCtlCommand(handle, IPC::Socket1::SCommand{  // local port to Hyprland 0.57
+         .name = "pointer-feel-mac",
+-        .exact = true,
+-        .fn = [](eHyprCtlOutputFormat, std::string) {
++        .match = IPC::Socket1::COMMAND_MATCH_EXACT,
++        .handler = [](const IPC::Socket1::SRequest&) -> IPC::Socket1::SResponse {
+             std::ostringstream out;
+             out << "{\"model\":\"sequoia-15.3.2\",\"experimental\":true,\"tracking_speed\":" << tracking
+                 << ",\"processed\":" << processed << ",\"passthrough\":" << passthrough << "}\n";
+diff --git i/vendor/windows-pointer-linux/src/plugin.cpp w/vendor/windows-pointer-linux/src/plugin.cpp
+index 1747701..2be2691 100644
+--- i/vendor/windows-pointer-linux/src/plugin.cpp
++++ w/vendor/windows-pointer-linux/src/plugin.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <hyprland/src/config/ConfigManager.hpp>
+ #include <hyprland/src/config/values/types/BoolValue.hpp>
++#include <hyprland/src/config/values/types/IntValue.hpp>
+ #include <hyprland/src/config/values/types/StringValue.hpp>
+ #include <hyprland/src/devices/IPointer.hpp>
+ #include <hyprland/src/event/EventBus.hpp>
+@@ -34,9 +35,12 @@ using OriginalOnMouseMoved = void (*)(CInputManager*, IPointer::SMotionEvent);
+ 
+ HANDLE                           g_pluginHandle = nullptr;
+ CFunctionHook*                   g_motionHook    = nullptr;
+-SP<SHyprCtlCommand>              g_hyprctlCommand;
++SP<IPC::Socket1::SCommand>              g_hyprctlCommand;
+ SP<Config::Values::CStringValue> g_pointerSpeed;
+ SP<Config::Values::CBoolValue>   g_enhancePointerPrecision;
++// Local patch: Windows scales Enhance pointer precision by one system DPI on
++// every monitor. 0 = per-monitor DPI from its scale (upstream behaviour).
++SP<Config::Values::CIntValue>    g_systemDpi;
+ CHyprSignalListener              g_configReloaded;
+ Settings                         g_settings;
+ Engine                           g_engine;
+@@ -138,8 +142,9 @@ struct Display {
+     if (!monitor)
+         return {};
+ 
++    const auto systemDpi = g_systemDpi ? g_systemDpi->value() : 0;
+     return {
+-        .dpi   = windows_pointer::displayDpiFromScale(monitor->m_scale),
++        .dpi   = systemDpi > 0 ? static_cast<std::uint16_t>(systemDpi) : windows_pointer::displayDpiFromScale(monitor->m_scale),
+         .scale = monitor->m_scale,
+         .name  = monitor->m_name,
+     };
+@@ -231,11 +236,11 @@ void onMouseMoved(CInputManager* inputManager, IPointer::SMotionEvent event) {
+     return escaped;
+ }
+ 
+-[[nodiscard]] auto status(eHyprCtlOutputFormat format) -> std::string {
++[[nodiscard]] auto status(IPC::Socket1::eOutputFormat format) -> std::string {
+     const auto epp = g_settings.enhancePointerPrecision ? "true" : "false";
+     std::ostringstream output;
+ 
+-    if (format == FORMAT_JSON) {
++    if (format == IPC::Socket1::FORMAT_JSON) {
+         output << '{'
+                << "\"version\":\"" << WINDOWS_POINTER_VERSION << "\","
+                << "\"pointer_speed\":\"" << static_cast<int>(g_settings.pointerSpeed) << "/20\","
+@@ -297,9 +302,9 @@ void resetDiagnostics() {
+     g_traceDropped = 0;
+ }
+ 
+-[[nodiscard]] auto traceDump(eHyprCtlOutputFormat format) -> std::string {
++[[nodiscard]] auto traceDump(IPC::Socket1::eOutputFormat format) -> std::string {
+     std::ostringstream output;
+-    if (format == FORMAT_JSON) {
++    if (format == IPC::Socket1::FORMAT_JSON) {
+         output << "{\"enabled\":" << (g_traceEnabled ? "true" : "false") << ",\"dropped\":" << g_traceDropped << ",\"entries\":[";
+         bool first = true;
+         for (const auto& entry : g_trace) {
+@@ -326,7 +331,7 @@ void resetDiagnostics() {
+     return output.str();
+ }
+ 
+-[[nodiscard]] auto hyprctl(eHyprCtlOutputFormat format, std::string request) -> std::string {
++[[nodiscard]] auto hyprctl(IPC::Socket1::eOutputFormat format, std::string request) -> std::string {
+     constexpr std::string_view name = "windows-pointer-linux";
+     auto                       argument = std::string_view{request}.substr(name.size());
+     while (!argument.empty() && argument.front() == ' ')
+@@ -338,30 +343,30 @@ void resetDiagnostics() {
+     if (argument == "reset") {
+         g_traceEnabled = false;
+         resetDiagnostics();
+-        return format == FORMAT_JSON ? "{\"ok\":true}\n" : "ok\n";
++        return format == IPC::Socket1::FORMAT_JSON ? "{\"ok\":true}\n" : "ok\n";
+     }
+ 
+     if (argument == "trace start") {
+         resetDiagnostics();
+         g_traceEnabled = true;
+-        return format == FORMAT_JSON ? "{\"ok\":true,\"trace\":\"recording\"}\n" : "ok: trace recording\n";
++        return format == IPC::Socket1::FORMAT_JSON ? "{\"ok\":true,\"trace\":\"recording\"}\n" : "ok: trace recording\n";
+     }
+ 
+     if (argument == "trace stop") {
+         g_traceEnabled = false;
+-        return format == FORMAT_JSON ? "{\"ok\":true,\"trace\":\"stopped\"}\n" : "ok: trace stopped\n";
++        return format == IPC::Socket1::FORMAT_JSON ? "{\"ok\":true,\"trace\":\"stopped\"}\n" : "ok: trace stopped\n";
+     }
+ 
+     if (argument == "trace clear") {
+         g_trace        = {};
+         g_traceDropped = 0;
+-        return format == FORMAT_JSON ? "{\"ok\":true,\"trace\":\"cleared\"}\n" : "ok: trace cleared\n";
++        return format == IPC::Socket1::FORMAT_JSON ? "{\"ok\":true,\"trace\":\"cleared\"}\n" : "ok: trace cleared\n";
+     }
+ 
+     if (argument == "trace dump")
+         return traceDump(format);
+ 
+-    return format == FORMAT_JSON ?
++    return format == IPC::Socket1::FORMAT_JSON ?
+         "{\"error\":\"usage: windows-pointer-linux [status|reset|trace start|trace stop|trace clear|trace dump]\"}\n" :
+         "usage: windows-pointer-linux [status|reset|trace start|trace stop|trace clear|trace dump]\n";
+ }
+@@ -385,9 +390,15 @@ void registerConfig() {
+         "plugin:windows-pointer-linux:enhance-pointer-precision",
+         "Use Windows Enhance pointer precision.",
+         true);
++    g_systemDpi = makeShared<Config::Values::CIntValue>(
++        "plugin:windows-pointer-linux:system-dpi",
++        "Windows system DPI used on every monitor (0 = each monitor's own).",
++        0,
++        Config::Values::SIntValueOptions{.min = 0, .max = 960});
+ 
+     if (!HyprlandAPI::addConfigValueV2(g_pluginHandle, g_pointerSpeed) ||
+-        !HyprlandAPI::addConfigValueV2(g_pluginHandle, g_enhancePointerPrecision))
++        !HyprlandAPI::addConfigValueV2(g_pluginHandle, g_enhancePointerPrecision) ||
++        !HyprlandAPI::addConfigValueV2(g_pluginHandle, g_systemDpi))
+         fail("could not register config values");
+ 
+     readSettings();
+@@ -397,10 +408,13 @@ void registerConfig() {
+ void registerHyprctl() {
+     g_hyprctlCommand = HyprlandAPI::registerHyprCtlCommand(
+         g_pluginHandle,
+-        SHyprCtlCommand{
+-            .name  = "windows-pointer-linux",
+-            .exact = false,
+-            .fn    = hyprctl,
++        // Local port to Hyprland 0.57's IPC::Socket1 command API.
++        IPC::Socket1::SCommand{
++            .name    = "windows-pointer-linux",
++            .match   = IPC::Socket1::COMMAND_MATCH_PREFIX,
++            .handler = [](const IPC::Socket1::SRequest& request) -> IPC::Socket1::SResponse {
++                return IPC::Socket1::SResponse{hyprctl(request.format, request.command)};
++            },
+         });
+ 
+     if (!g_hyprctlCommand)

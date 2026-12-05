@@ -181,13 +181,8 @@ stay installed.
   and follow-ups continue it. In a terminal: `ask-claude --history <words>`.
 - **Battery:** on battery the laptop suspends after 45 minutes idle
   (`hypridle` + `~/.local/bin/suspend-if-on-battery`), never while Stay Awake
-  is on or an app keeps the screen awake. Three more changes need sudo, so the
+  is on or an app keeps the screen awake. Two more changes need sudo, so the
   installer leaves them to you:
-  - Omarchy 4.5 rescans every app each time any file in `~` is saved.
-    [The patch](extras/patches/omarchy-4.5-AppLibrary.qml.diff) only rescans
-    when the app list really changes; apply it to
-    `/usr/share/omarchy/shell/services/AppLibrary.qml` and run it again after
-    each Omarchy update.
   - `sudo powerprofilesctl configure-action amdgpu_panel_power --enable` dims
     the panel a little on battery below 50%.
   - `kernel.nmi_watchdog = 0` in `/etc/sysctl.d/90-nmi-watchdog.conf`.
@@ -211,8 +206,12 @@ stay installed.
   theme (`themeIcons` in Keystroke's entry in `shell.json`). It needs my local
   patch to Keystroke's `BarWidget.qml`; without it you get the stock logo.
 - **Hardware plugins** only do something if you have the hardware: printers.
-- **Pointer Feel** builds two small Hyprland modules on your machine. If the
-  mouse feel stops working after a Hyprland update, rebuild them with
+- **Pointer Feel** builds two small Hyprland modules on your machine. Its
+  release supports only Hyprland 0.56.2; Omarchy 4.6 ships 0.57.2, so first
+  `git apply` [the patch](extras/patches/ilysorc.pointer-feel-hyprland057-systemdpi.diff)
+  in the plugin folder. It ports the modules to 0.57's hyprctl API and adds
+  `system_dpi` (Windows' one system DPI, 144 here, set in `input.lua`). Then,
+  and after every Hyprland update, rebuild with
   `~/.config/omarchy/plugins/ilysorc.pointer-feel/install.sh --yes`.
 - **Disk Keeper** never deletes on its own: click the disk icon, check what it
   found, then clean. Its System items (old packages, journal, snapshots) need a

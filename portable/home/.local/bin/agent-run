@@ -20,7 +20,10 @@ esac
 [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/private" ] || run "$@"
 command -v systemd-run >/dev/null 2>&1 || run "$@"
 
+# --expand-environment=no: systemd-run would otherwise expand $VAR and ${VAR} in the
+# command itself, before bash sees it, so ${x%-light} or ${#a} in a script or heredoc came
+# out empty and every command printed "Referenced but unset environment variable".
 if [ $# -eq 1 ]; then
-  exec systemd-run --user --scope --quiet --collect --slice=agents.slice -- /bin/bash -c "$1"
+  exec systemd-run --user --scope --quiet --collect --expand-environment=no --slice=agents.slice -- /bin/bash -c "$1"
 fi
-exec systemd-run --user --scope --quiet --collect --slice=agents.slice -- "$@"
+exec systemd-run --user --scope --quiet --collect --expand-environment=no --slice=agents.slice -- "$@"
