@@ -48,7 +48,7 @@ portable	.local/bin/plugin-updates
 portable	.local/bin/window-minimize
 portable	.local/bin/window-restore
 portable	.local/bin/rbw-picker
-portable	.local/bin/herdr-app-omarchy-theme
+portable	.local/bin/theme-mode-toggle
 portable	.local/bin/suspend-if-on-battery
 portable	.local/share/applications/plugin-updates.desktop
 portable	.config/systemd/user/plugin-updates.service
@@ -78,3 +78,4 @@ device	.config/hypr/hyprmoncfg-monitors.lua
 device	.config/hypr/shaders/edp-vibrance.glsl
 
 personal	.config/omarchy/branding/screensaver.txt
+portable	.config/omarchy/icons

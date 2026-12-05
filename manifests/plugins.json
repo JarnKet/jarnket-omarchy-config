@@ -1,27 +1,11 @@
 {
   "plugins": [
     {
-      "id": "akshar.radio-atlas",
-      "name": "Radio Atlas",
-      "version": "0.1.9",
-      "source": "https://github.com/AksharP5/omarchy-radio-atlas.git",
-      "revision": "d90f25928c52b18223873526bd6e6ed15769099d",
-      "local": false
-    },
-    {
       "id": "ashuttl.linecast",
       "name": "Linecast",
-      "version": "0.9.3",
+      "version": "0.11.0",
       "source": "https://github.com/ashuttl/omarchy-linecast.git",
-      "revision": "1636f6444f643a3ce659e42198a962408ae96ec2",
-      "local": false
-    },
-    {
-      "id": "beam",
-      "name": "Omarchy Beam",
-      "version": "0.6.0",
-      "source": "https://github.com/TouchWorkStation/Omarchy-Beam-.git",
-      "revision": "907169e932c7ff92a3f01b0d3bd1bd7014a60743",
+      "revision": "f6acf82f5df41779b4ab70d341756c9ff5f9cc5f",
       "local": false
     },
     {
@@ -35,9 +19,9 @@
     {
       "id": "crmne.hyprmoncfg",
       "name": "hyprmoncfg: Multi-Monitor Manager for Omarchy",
-      "version": "2.14.1",
+      "version": "2.16.1",
       "source": "https://github.com/crmne/omarchy-hyprmoncfg.git",
-      "revision": "e2facf13d02d83f1b1d0295b2a771fca7bb19b5f",
+      "revision": "33b2aa70623285b91cfc923937084393c8646cbd",
       "local": false
     },
     {
@@ -45,7 +29,7 @@
       "name": "OmaDoctor",
       "version": "0.5.0",
       "source": "https://github.com/Davedes83/OmaDoctor.git",
-      "revision": "a991a7ee234f93ed52fe28fd5e21c4a3fb84d61e",
+      "revision": "82166cc309031f40e24dc9c9d875f1ee3a39fd2e",
       "local": false
     },
     {
@@ -59,9 +43,9 @@
     {
       "id": "expose.window-overview",
       "name": "Exposé",
-      "version": "5.5.0",
+      "version": "6.6.3",
       "source": "https://github.com/kristofferR/omarchy-expose.git",
-      "revision": "2c63aeab7f7b43f2b7acb293f9438c15ba28992e",
+      "revision": "44c9788765eaa35b4fea41edcf817859c1a4b4d6",
       "local": false
     },
     {
@@ -81,43 +65,19 @@
       "local": false
     },
     {
-      "id": "io.github.07dcolem.target-boot",
-      "name": "Reboot into",
-      "version": "1.3.2",
-      "source": "https://github.com/07dcolem/omarchy-target-boot.git",
-      "revision": "1dd19a779c55b8c86b187a558ce9addeaa287897",
-      "local": false
-    },
-    {
       "id": "io.github.arikisonfire.bar-folder",
       "name": "Bar Folder",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "source": "https://github.com/arikisonfire/omarchy-bar-folder.git",
-      "revision": "e393b62ace8a3d9fa3974092aea9157cfbf0f2c3",
+      "revision": "7d06b9ecb14f91a0e574e7a9e0576592d8a9c8f4",
       "local": false
     },
     {
       "id": "io.github.grichard99.omaproton-vpn",
       "name": "OmaProton VPN",
-      "version": "1.4.9",
+      "version": "1.5.0",
       "source": "https://github.com/grichard99/omaproton-vpn.git",
-      "revision": "469dd8094036389d90e328efa79b96bc2c0b7a92",
-      "local": false
-    },
-    {
-      "id": "io.github.grupertal.biometric-hud",
-      "name": "Biometric HUD",
-      "version": "1.6.0",
-      "source": "https://github.com/GruperTal/omarchy-biometric-hud.git",
-      "revision": "b339f9ffc3833163f95bd691232e7698ff5e9391",
-      "local": false
-    },
-    {
-      "id": "io.github.i12bp8.netneighbors",
-      "name": "NetNeighbors",
-      "version": "0.1.2",
-      "source": "https://github.com/i12bp8/omarchy-netneighbours.git",
-      "revision": "95f0505cc36cf0cee75f4f007bdf612ceb4674c8",
+      "revision": "17b24a813d9a0eb48bb46b44444285fc29098358",
       "local": false
     },
     {
@@ -129,27 +89,11 @@
       "local": false
     },
     {
-      "id": "io.github.kristoferlund.webcam",
-      "name": "Webcam Controls",
-      "version": "0.2.0",
-      "source": "https://github.com/kristoferlund/omarchy-webcam.git",
-      "revision": "84068f854aa063ca534a961c18d88382231ca7a9",
-      "local": false
-    },
-    {
-      "id": "io.github.randazraik.xray",
-      "name": "Omarchy X-Ray",
-      "version": "0.7.0",
-      "source": "https://github.com/RandaZraik/omarchy-xray.git",
-      "revision": "8fe0c36956cdb210d4591de98f6aacfc2db09f31",
-      "local": false
-    },
-    {
       "id": "io.github.sirjul1337.lock-explorer",
       "name": "Lock Screen Explorer",
-      "version": "2.0.12",
+      "version": "2.0.18",
       "source": "https://github.com/SirJul1337/omarchy-lock-explorer.git",
-      "revision": "2eea8816bae146ec4bed1894b71bb9b2350b063d",
+      "revision": "aa242d6e9837322b01e641762e3f84ac36de1968",
       "local": false
     },
     {
@@ -177,35 +121,19 @@
       "local": false
     },
     {
-      "id": "jankeesvw.workspace-name",
-      "name": "Workspace name",
-      "version": "1.1.1",
-      "source": "https://github.com/jankeesvw/omarchy-workspace-name.git",
-      "revision": "455bf90e382b10bb764fa5913c59d73df60d747d",
-      "local": false
-    },
-    {
-      "id": "melonamin.flare",
-      "name": "Flare",
-      "version": "0.4.1",
-      "source": "https://github.com/melonamin/omarchy-flare.git",
-      "revision": "93f1388c770246e0f419c372de33476f0f0f0e1a",
-      "local": false
+      "id": "io.voxtype.settings",
+      "name": "Voxtype",
+      "version": "1.3.2",
+      "source": null,
+      "revision": null,
+      "local": true
     },
     {
       "id": "mirador",
       "name": "Mirador",
       "version": "2.4.0",
       "source": "https://github.com/sanjyay/Mirador.git",
-      "revision": "cd0d86f304beda7696cd4e5c685206d54c940796",
-      "local": false
-    },
-    {
-      "id": "njpatel.omapager",
-      "name": "Omapager",
-      "version": "1.1.1",
-      "source": "https://github.com/njpatel/omapager.git",
-      "revision": "c389e73516828d18f26e8efec2127c0c3dc3cb97",
+      "revision": "cd86fa8b969dca7a12ecacb5d1aeb3024ff06950",
       "local": false
     },
     {
@@ -219,17 +147,9 @@
     {
       "id": "omaplug",
       "name": "Plugin Manager",
-      "version": "1.7.0",
+      "version": "1.7.5",
       "source": "https://github.com/fross100/omaplug.git",
-      "revision": "ebfec41a28b50bc1ddf352d72d5e1718dfd331cc",
-      "local": false
-    },
-    {
-      "id": "omarchy-zones",
-      "name": "Omarchy Zones",
-      "version": "0.5.4",
-      "source": "https://github.com/shivam-g10/omarchy-zones.git",
-      "revision": "80eef05b1ae3dffaf003ab4060099e465383c7f8",
+      "revision": "48c119d09680ab723484a21fe635a23fcdf2858e",
       "local": false
     },
     {
@@ -289,43 +209,19 @@
       "local": true
     },
     {
-      "id": "shadowone.power",
-      "name": "Battery",
-      "version": "1.2.0",
-      "source": null,
-      "revision": null,
-      "local": true
-    },
-    {
-      "id": "shadowone.top-bar",
-      "name": "Top Bar",
-      "version": "1.1.0",
-      "source": null,
-      "revision": null,
-      "local": true
-    },
-    {
-      "id": "shady.wireless-display-cast",
-      "name": "Wireless Display Cast",
-      "version": "1.2.0",
-      "source": "https://github.com/shadyuop/omarchy-wireless-display-cast.git",
-      "revision": "3e0b2dfa659dbfc9ddb0d1dfd5c4237054ab863e",
-      "local": false
-    },
-    {
       "id": "ssupt.audio-control",
       "name": "Advanced Audio Control",
-      "version": "0.9.1",
+      "version": "0.9.3",
       "source": "https://github.com/ssupt/omarchy-audio-control.git",
-      "revision": "c822e48fa3b0d8f3cc2f0bf96eace416f30f0764",
+      "revision": "09124d3e15d76b3a2a9fc97b98b7b5dfe1995575",
       "local": false
     },
     {
       "id": "ssupt.bluetooth-audio",
       "name": "Advanced Bluetooth Audio",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "source": "https://github.com/ssupt/omarchy-bluetooth-audio.git",
-      "revision": "8d0c9b78bde6e2ee4b6ec1a5fa88ff72bcf66e5e",
+      "revision": "1af36fe5ce24e69bdd463915ed1d8c776993bc12",
       "local": false
     },
     {

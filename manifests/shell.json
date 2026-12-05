@@ -26,6 +26,14 @@
       ],
       "centerEnd": [
         {
+          "alwaysShow": true,
+          "id": "ashuttl.linecast",
+          "pills": [
+            "weather",
+            "sunshine"
+          ]
+        },
+        {
           "cities": [
             {
               "name": "Vientiane",
@@ -54,11 +62,18 @@
           "id": "evindor.keystroke",
           "themeIcons": {
             "shadow-one": "",
-            "thinkpad": "trackpoint"
+            "thinkpad": "trackpoint",
+            "thinkpad-light": "trackpoint"
           }
         },
         {
-          "id": "jankeesvw.workspace-name"
+          "id": "omarchy.workspaces"
+        },
+        {
+          "id": "shadowone.memory-keeper"
+        },
+        {
+          "id": "shadowone.disk-keeper"
         },
         {
           "id": "omarchy.agents"
@@ -67,10 +82,7 @@
           "id": "shadowone.ask-claude"
         },
         {
-          "id": "shadowone.memory-keeper"
-        },
-        {
-          "id": "shadowone.disk-keeper"
+          "id": "io.github.tymurbogach.hardwarchy"
         }
       ],
       "right": [
@@ -82,9 +94,6 @@
         },
         {
           "id": "roymelgarv.omarchy-downloads"
-        },
-        {
-          "id": "io.github.randazraik.xray"
         },
         {
           "id": "io.github.arikisonfire.bar-folder",
@@ -101,14 +110,19 @@
             "bredda.localsend",
             "gigasolo.omavoice",
             "io.github.07dcolem.target-boot",
-            "melonamin.flare"
+            "melonamin.flare",
+            "davedes.omadoctor",
+            "omaplug",
+            "segersb.omarchy-printers",
+            "akshar.radio-atlas",
+            "io.github.kristoferlund.webcam"
           ]
         },
         {
           "id": "io.github.twiking.omasettings"
         },
         {
-          "id": "ssupt.bluetooth-audio"
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "ssupt.audio-control"
@@ -117,128 +131,11 @@
           "id": "crmne.hyprmoncfg"
         },
         {
-          "id": "shadowone.top-bar",
-          "layout": {
-            "center": [
-              {
-                "alwaysShow": true,
-                "id": "ashuttl.linecast",
-                "pills": [
-                  "weather",
-                  "sunshine",
-                  "moon",
-                  "tides"
-                ]
-              }
-            ],
-            "centerBegin": [],
-            "centerEnd": [],
-            "left": [
-              {
-                "id": "io.github.tymurbogach.hardwarchy"
-              }
-            ],
-            "right": [
-              {
-                "id": "davedes.omadoctor"
-              },
-              {
-                "id": "omaplug"
-              },
-              {
-                "id": "segersb.omarchy-printers"
-              },
-              {
-                "id": "akshar.radio-atlas"
-              },
-              {
-                "id": "io.github.kristoferlund.webcam"
-              },
-              {
-                "id": "io.github.grichard99.omaproton-vpn",
-                "watchIntervalSec": 30
-              }
-            ],
-            "tray": []
-          },
-          "managed": [
-            "akshar.radio-atlas",
-            "ashuttl.linecast",
-            "davedes.omadoctor",
-            "io.github.grichard99.omaproton-vpn",
-            "io.github.kristoferlund.webcam",
-            "io.github.tymurbogach.hardwarchy",
-            "omaplug",
-            "segersb.omarchy-printers"
-          ],
-          "origins": {
-            "akshar.radio-atlas": {
-              "index": 8,
-              "seq": 1,
-              "where": "right"
-            },
-            "ashuttl.linecast": {
-              "index": 3,
-              "seq": 10,
-              "where": "center"
-            },
-            "costafot.markets": {
-              "index": 8,
-              "seq": 8,
-              "where": "center"
-            },
-            "davedes.omadoctor": {
-              "index": 2,
-              "seq": 14,
-              "where": "right"
-            },
-            "dev.reuk.ports": {
-              "index": 5,
-              "seq": 3,
-              "where": "left"
-            },
-            "harel.omarchy-synchro": {
-              "index": 2,
-              "seq": 11,
-              "where": "right"
-            },
-            "io.github.grichard99.omaproton-vpn": {
-              "index": 1,
-              "seq": 15,
-              "where": "right"
-            },
-            "io.github.kristoferlund.webcam": {
-              "index": 2,
-              "seq": 7,
-              "where": "right"
-            },
-            "io.github.pjgeutjens.seismic-atlas": {
-              "index": 5,
-              "seq": 4,
-              "where": "left"
-            },
-            "io.github.swey-l1.bar-term": {
-              "index": 7,
-              "seq": 9,
-              "where": "center"
-            },
-            "io.github.tymurbogach.hardwarchy": {
-              "index": 5,
-              "seq": 17,
-              "where": "left"
-            },
-            "omaplug": {
-              "index": 4,
-              "seq": 6,
-              "where": "right"
-            },
-            "segersb.omarchy-printers": {
-              "index": 2,
-              "seq": 5,
-              "where": "right"
-            }
-          },
-          "position": "auto"
+          "id": "ssupt.bluetooth-audio"
+        },
+        {
+          "id": "io.github.grichard99.omaproton-vpn",
+          "watchIntervalSec": 30
         },
         {
           "id": "omarchy.network"
@@ -247,8 +144,7 @@
           "id": "io.github.imargorsi.hotspot"
         },
         {
-          "id": "shadowone.power",
-          "showPercentage": true
+          "id": "omarchy.power"
         },
         {
           "alwaysShow": true,
@@ -260,7 +156,7 @@
       ],
       "tray": []
     },
-    "position": "bottom"
+    "position": "top"
   },
   "cloneSourceRestores": [
     "ssupt.audio-control",
@@ -278,12 +174,14 @@
     "pinned": [
       "kitty",
       "brave-origin",
-      "com.thisisgm.flea",
+      "io.github.lgse.Strata",
       "com.microsoft.VSCode",
       "herdr-app",
       "com.anthropic.Claude",
       "OpenIDEA"
-    ]
+    ],
+    "position": "right",
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 1800,
@@ -294,16 +192,7 @@
       "id": "mirador"
     },
     {
-      "id": "io.github.grupertal.biometric-hud"
-    },
-    {
       "id": "expose.window-overview"
-    },
-    {
-      "id": "beam"
-    },
-    {
-      "id": "omarchy-zones"
     },
     {
       "id": "rblalock.panel-notes"
@@ -324,9 +213,6 @@
       "id": "bobbynicholas.omaland"
     },
     {
-      "id": "ashuttl.linecast"
-    },
-    {
       "id": "davedes.omadoctor"
     },
     {
@@ -343,6 +229,12 @@
     },
     {
       "id": "io.github.tymurbogach.hardwarchy"
+    },
+    {
+      "id": "ashuttl.linecast"
+    },
+    {
+      "id": "io.voxtype.settings"
     }
   ],
   "version": 1

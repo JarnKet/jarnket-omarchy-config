@@ -50,7 +50,7 @@ Run it again any time; it skips what's already in place.
 | `packages` | Installs what the plugins and terminal need: `hyprmoncfg-bin`, `gnome-network-displays` (AUR), build tools for Pointer Feel, Kitty, Oh My Posh, atuin, yazi, and a few libraries ([list](manifests/packages.txt)) |
 | `apps` | Lets you pick from my apps: Brave Origin, VS Code, Claude, KDE Connect and more ([list](manifests/apps.txt)). Picks none unless you choose |
 | `config` | Hyprland (`~/.config/hypr`), Kitty as the default terminal (plus Alacritty/Ghostty/foot settings), `~/.bashrc` with the Oh My Posh prompt, atuin and yazi, lazygit, VS Code settings, Omarchy hooks and theme templates. On a ThinkPad T14s Gen 6 it offers my monitor layout too |
-| `plugins` | Clones every plugin in [plugins.json](manifests/plugins.json) and runs the setup the few need (beam, Panel Notes, Pointer Feel) |
+| `plugins` | Clones every plugin in [plugins.json](manifests/plugins.json) and runs the setup the few need (Panel Notes, Pointer Feel) |
 | `bar` | Installs my `shell.json`: bar layout and widget settings |
 | `theme` | Clones the ThinkPad, Min Dark and Blueprint themes plus 5 others and switches to ThinkPad (it ships its 13 ASCII wallpapers) |
 | `services` | Turns on `hyprmoncfgd`, which switches monitor profiles when you plug screens in, the plugin update check and the wallpaper slideshow |
@@ -204,14 +204,13 @@ stay installed.
   `wallpaper-slideshow order in-order` change it.
 - **Notifications:** the bell next to the battery. Left-click for Do Not
   Disturb, right-click for recent notifications and history.
-- **Two bars:** the Omarchy bar at the bottom, and the Top Bar (my plugin) for
-  extra widgets. Drag widgets between them, or use `omarchy-topbar list`.
+- **One bar:** the Omarchy bar at the bottom holds everything. Rarely used
+  icons sit in Bar Folder.
 - **Launcher icon:** the menu button at the left of the bar is the TrackPoint
   red dot under the ThinkPad theme and the Omarchy logo under every other
   theme (`themeIcons` in Keystroke's entry in `shell.json`). It needs my local
   patch to Keystroke's `BarWidget.qml`; without it you get the stock logo.
-- **Hardware plugins** only do something if you have the hardware: fingerprint
-  (Biometric HUD), webcam, Miracast (Wireless Display Cast), printers.
+- **Hardware plugins** only do something if you have the hardware: printers.
 - **Pointer Feel** builds two small Hyprland modules on your machine. If the
   mouse feel stops working after a Hyprland update, rebuild them with
   `~/.config/omarchy/plugins/ilysorc.pointer-feel/install.sh --yes`.
@@ -260,19 +259,15 @@ stay installed.
 
 | Plugin | What it does |
 |--------|--------------|
-| [Top Bar](extras/plugins/shadowone.top-bar) | A second bar opposite the Omarchy bar for third-party widgets (mine) |
 | [Disk Keeper](extras/plugins/shadowone.disk-keeper) | Free space in the bar, a warning before the disk fills up, and a panel to clean caches, old packages, build folders and Docker leftovers (mine) |
 | [Memory Keeper](extras/plugins/shadowone.memory-keeper) | Available memory in the bar; stops Claude Code sessions left idle and resumes them with a click, frees cold cache under pressure, shows what holds memory (mine) |
 | [Ask Claude](extras/plugins/shadowone.ask-claude) | Quick questions to Claude Sonnet from the bar or Super + A, through the Claude Code CLI, with a searchable history (mine) |
 | [Plugin Updates](extras/plugins/shadowone.plugin-updates) | A bar icon while plugin updates are waiting; click to review them (mine) |
-| [Battery](extras/plugins/shadowone.power) | Omarchy's battery panel plus an 80% charge limit switch and battery health (mine) |
 | [Keystroke](https://github.com/evindor/keystroke) | Raycast-style command palette instead of the Omarchy menu |
 | [Exposé](https://github.com/kristofferR/omarchy-expose) | All windows at once; 3-finger swipe up/down |
 | [Mirador](https://github.com/sanjyay/Mirador) | Overview of workspaces and their windows |
-| [Omarchy Zones](https://github.com/shivam-g10/omarchy-zones) | FancyZones-style window zones (Super + Shift + drag) |
-| [Workspace name](https://github.com/jankeesvw/omarchy-workspace-name) | Name and icon of the current workspace. With more than one monitor, apply [the patch](extras/patches/jankeesvw.workspace-name-Panel.qml.omarchy45.diff) for Omarchy 4.5's per-monitor workspaces and layout icon (`git apply` in the plugin folder) |
 | [Bar Folder](https://github.com/arikisonfire/omarchy-bar-folder) | Folds bar icons into one folder |
-| [Hardwarchy](https://github.com/tymurbogach/hardwarchy) | CPU, GPU, memory, network, disk, fan in the top bar |
+| [Hardwarchy](https://github.com/tymurbogach/hardwarchy) | CPU, GPU, memory, network, disk, fan in the bar |
 | [Cursor Accent](https://github.com/SmoothPixels/cursor-accent) | Cursor in the theme's colors; its hooks recolor it on every theme change |
 | [OmaConnect](https://github.com/jitendradara12/omaconnect) | KDE Connect for your phone (in the Bar Folder; needs `kdeconnect`) |
 | [OmaProton VPN](https://github.com/grichard99/omaproton-vpn) | Proton VPN in the top bar (checks the link every 30 s) |
@@ -287,19 +282,10 @@ stay installed.
 | [Removable Drives](https://github.com/Wian47/omarchy-removable-drives) | Mount and eject USB drives, SD cards, phones |
 | [Downloads](https://github.com/roymelgarv/omarchy-downloads) | Recent downloads in the bar |
 | [LocalSend](https://github.com/cryptobredda/omarchy-localsend) | AirDrop-style sharing with nearby devices |
-| [NetNeighbors](https://github.com/i12bp8/omarchy-netneighbours) | Every device on your Wi-Fi |
 | [Internet Hotspot](https://github.com/imargorsi/omarchy-hotspot) | Share the LAN internet over Wi-Fi: on/off, name and password, connected devices (needs its `install.sh` once) |
-| [Omarchy X-Ray](https://github.com/RandaZraik/omarchy-xray) | Trace a window, port or file to the process behind it |
 | [Panel Notes](https://github.com/rblalock/omarchy-panel-notes) | Markdown notes per app |
-| [Omarchy Beam](https://github.com/TouchWorkStation/Omarchy-Beam-) | Turn a link into a QR code |
-| [Radio Atlas](https://github.com/AksharP5/omarchy-radio-atlas) | Live radio on a globe |
 | [Printers](https://github.com/segersb/omarchy-printers) | Printer settings and print previews |
-| [Webcam Controls](https://github.com/kristoferlund/omarchy-webcam) | Webcam settings with a live preview |
-| [Wireless Display Cast](https://github.com/shadyuop/omarchy-wireless-display-cast) | Cast to a Miracast screen |
-| [Reboot into](https://github.com/07dcolem/omarchy-target-boot) | Reboot straight into Windows or another OS |
-| [Biometric HUD](https://github.com/GruperTal/omarchy-biometric-hud) | Windows Hello-style tile for fingerprint/face unlock |
 | [Lock Screen Explorer](https://github.com/SirJul1337/omarchy-lock-explorer) | Lock screen designs with a preview picker and a designer (replaces the built-in lock screen) |
-| [Flare](https://github.com/melonamin/omarchy-flare) | Click highlights for demos and recordings |
 | [Plugin Manager](https://github.com/fross100/omaplug) | Enable, disable, update, install from git and remove plugins |
 | [OmaDoctor](https://github.com/Davedes83/OmaDoctor) | Health check of the system: services, disk, audio, display |
 

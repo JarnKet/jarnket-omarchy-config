@@ -577,9 +577,9 @@ step_plugins() {
     added=$((added + 1))
   done
 
-  # Command-line tools of my plugins: omarchy-topbar, diskkeeper, memkeeper and ask-claude.
+  # Command-line tools of my plugins: diskkeeper, memkeeper and ask-claude.
   local tool name
-  for tool in "$PLUGINS_DIR/shadowone.top-bar/omarchy-topbar" "$PLUGINS_DIR/shadowone.disk-keeper/bin/diskkeeper" \
+  for tool in "$PLUGINS_DIR/shadowone.disk-keeper/bin/diskkeeper" \
     "$PLUGINS_DIR/shadowone.memory-keeper/bin/memkeeper" "$PLUGINS_DIR/shadowone.ask-claude/bin/ask-claude"; do
     name=$(basename "$tool")
     if [[ -x $tool || $DRY_RUN == 1 ]] && [[ "$(readlink "$HOME/.local/bin/$name" 2>/dev/null)" != "$tool" ]]; then
