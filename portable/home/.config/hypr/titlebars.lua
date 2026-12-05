@@ -95,6 +95,31 @@ if hl.plugin.hyprbars then
       },
     },
 
+    -- Thinkpad Light: the same bar in print. White paper, the title in heavy
+    -- black mono, two light-gray dots beside the one TrackPoint-red dot.
+    ["thinkpad-light"] = {
+      bar = {
+        bar_height = 26,
+        bar_color = "rgb(ffffff)",
+        col = { text = "rgb(171717)" },
+        bar_text_font = "JetBrainsMono Nerd Font",
+        bar_text_size = 10,
+        bar_text_weight = "bold",
+        bar_text_align = "left",
+        bar_buttons_alignment = "right",
+        bar_padding = 12,
+        bar_button_padding = 9,
+        icon_on_hover = true,
+        inactive_button_color = "rgb(e0e0e0)",
+      },
+      unfocused_title = "rgb(8a8a8a)",
+      buttons = {
+        { action = close, icon = "×", bg = "rgb(e3241a)", fg = "rgb(ffffff)", size = 12 },
+        { action = maximize, icon = "+", bg = "rgb(d4d4d4)", fg = "rgb(171717)", size = 12 },
+        { action = minimize, icon = "−", bg = "rgb(d4d4d4)", fg = "rgb(171717)", size = 12 },
+      },
+    },
+
     -- A drawing sheet: the title lettered in blueprint-blue mono on the
     -- left, and the controls as circled callouts ⊖ ⊕ ⊗ in the same ink.
     blueprint = {

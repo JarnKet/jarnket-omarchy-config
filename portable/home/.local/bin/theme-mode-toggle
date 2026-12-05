@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Switch the current theme between its dark and light editions. A theme <name>
+# pairs with <name>-light (thinkpad and thinkpad-light), so the toggle works for
+# any theme that ships a -light sibling. Bound to SUPER + CTRL + SHIFT + T, next
+# to the theme menu on SUPER + CTRL + T.
+
+set -euo pipefail
+
+current=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)
+if [[ -z $current ]]; then
+  notify-send -a Theme "No current theme" "Pick one with SUPER + CTRL + T first."
+  exit 1
+fi
+
+if [[ $current == *-light ]]; then
+  target=${current%-light}
+else
+  target=$current-light
+fi
+
+dir=$(omarchy theme dir "$target" 2>/dev/null || true)
+if [[ -z $dir || ! -f $dir/colors.toml ]]; then
+  notify-send -a Theme "No light/dark pair for $current" "There is no theme called $target."
+  exit 1
+fi
+
+exec omarchy theme set "$target"

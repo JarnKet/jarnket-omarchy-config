@@ -89,3 +89,7 @@ if o.dictation_installed and o.dictation_installed() then
   o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
+
+-- Dark/light edition of the current theme (thinkpad <-> thinkpad-light), beside
+-- the theme menu on SUPER + CTRL + T.
+o.bind("SUPER + CTRL + SHIFT + T", "Toggle dark/light theme", "theme-mode-toggle")

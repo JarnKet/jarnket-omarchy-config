@@ -653,6 +653,18 @@ step_theme() {
     clone_theme "$url" || true
   done < <(read_list "$REPO_DIR/manifests/themes.txt")
 
+  # A theme that ships a light edition in light/ (thinkpad) becomes a second
+  # theme, <name>-light, which theme-mode-toggle (SUPER + CTRL + SHIFT + T)
+  # switches to and from.
+  local dir light
+  for dir in "$THEMES_DIR"/*/; do
+    dir=${dir%/}
+    light="$dir-light"
+    [[ -f $dir/light/colors.toml && ! -e $light ]] || continue
+    info "adding theme $(basename -- "$light")"
+    run ln -s "$dir/light" "$light" || problem "couldn't link $light"
+  done
+
   # The ThinkPad theme ships its wallpapers, so there's nothing to render.
   if ! in_session; then
     manual "Log in to the desktop, then run: omarchy theme set $THEME_NAME"
