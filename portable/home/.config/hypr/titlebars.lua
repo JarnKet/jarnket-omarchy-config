@@ -15,7 +15,7 @@ local own_title_bar = {
   "^Claude$",
   "^io\\.github\\.lgse\\.Strata",
   "^com\\.thisisgm\\.flea",
-  "^openidea", "^jetbrains-",
+  "^openidea",
 }
 
 local titlebars_plugin = "/usr/lib/omarchy-hyprland-titlebars/titlebars.so"
