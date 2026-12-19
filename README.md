@@ -186,6 +186,9 @@ stay installed.
   - `sudo powerprofilesctl configure-action amdgpu_panel_power --enable` dims
     the panel a little on battery below 50%.
   - `kernel.nmi_watchdog = 0` in `/etc/sysctl.d/90-nmi-watchdog.conf`.
+- **Longer system log history:** `SystemMaxUse=500M` in
+  `/etc/systemd/journald.conf.d/50-max-use.conf` and `sudo ufw logging off`
+  (blocked LAN broadcasts filled the 100 MB journal in about a week).
 - **Plugin updates** are checked every 6 hours. When a plugin has new commits
   you get a notification and a puzzle icon in the middle of the bar; click
   either to go through the changes and pick what to install
@@ -321,7 +324,7 @@ herdr/
 The Deli MA110's USB dongle ("TianCP LaserPen", `4e01:2311`) sends Volume
 Up/Down on its ^ / v buttons.
 [extras/udev/70-deli-ma110-presenter.hwdb](extras/udev/70-deli-ma110-presenter.hwdb)
-makes them Page Down/Up for that device only. The other buttons keep their
+makes them Page Down/Up, on the dongle's Consumer Control interface only. The other buttons keep their
 PowerPoint keys (pen = Ctrl+P, side square = Tab, side speaker = Enter; the
 laser sends nothing). Install it once:
 

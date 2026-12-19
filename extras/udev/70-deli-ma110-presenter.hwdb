@@ -1,7 +1,8 @@
 # Deli MA110 presenter (USB dongle "TianCP LaserPen", 4e01:2311).
-# Its ^ / v buttons send Volume Up / Volume Down; this makes them Page Down /
-# Page Up, for this device only. The other buttons keep what they send for
-# PowerPoint: pen = Ctrl+P, side square = Tab, side speaker = Enter.
-evdev:input:b0003v4E01p2311*
+# Its ^ / v buttons send Volume Up / Volume Down on the dongle's Consumer
+# Control interface; this makes them Page Down / Page Up, for that interface
+# only. The other buttons keep what they send for PowerPoint: pen = Ctrl+P,
+# side square = Tab, side speaker = Enter.
+evdev:name:TianCP LaserPen Consumer Control:*
  KEYBOARD_KEY_c00e9=pagedown
  KEYBOARD_KEY_c00ea=pageup
