@@ -319,10 +319,11 @@ herdr/
 ### Presenter remote (Deli MA110)
 
 The Deli MA110's USB dongle ("TianCP LaserPen", `4e01:2311`) sends Volume
-Up/Down on Next/Prev and Tab / Ctrl+P on its volume buttons.
+Up/Down on Next/Prev, Tab / Enter on its volume buttons and Ctrl+P on the
+slideshow button.
 [extras/udev/70-deli-ma110-presenter.hwdb](extras/udev/70-deli-ma110-presenter.hwdb)
 remaps them for that device only: Next/Prev become Page Down/Up, the volume
-buttons change the volume. Install it once:
+buttons change the volume and the slideshow button sends F5. Install it once:
 
 ```bash
 sudo install -m 0644 extras/udev/70-deli-ma110-presenter.hwdb /etc/udev/hwdb.d/

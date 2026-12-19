@@ -1,10 +1,13 @@
 # Deli MA110 presenter (USB dongle "TianCP LaserPen", 4e01:2311).
-# Out of the box it sends Volume Up/Down on Next/Prev and Tab / Ctrl+P on
-# its volume buttons. Remapped for this device only (other keyboards untouched):
-#   Next -> Page Down, Prev -> Page Up, Vol+ -> Volume Up, Vol- -> Volume Down
+# Out of the box: Next/Prev send Volume Up/Down, Vol+ sends Tab, Vol- sends
+# Enter and the slideshow button sends Ctrl+P. Remapped for this device only
+# (other keyboards untouched):
+#   Next -> Page Down, Prev -> Page Up, Vol+/- -> Volume Up/Down,
+#   Slideshow -> F5 (its Ctrl is dropped)
 evdev:input:b0003v4E01p2311*
  KEYBOARD_KEY_c00e9=pagedown
  KEYBOARD_KEY_c00ea=pageup
  KEYBOARD_KEY_7002b=volumeup
- KEYBOARD_KEY_70013=volumedown
+ KEYBOARD_KEY_70028=volumedown
+ KEYBOARD_KEY_70013=f5
  KEYBOARD_KEY_700e0=reserved
