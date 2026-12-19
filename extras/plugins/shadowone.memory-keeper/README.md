@@ -7,6 +7,7 @@ uptime; this plugin keeps that in check without a restart:
 - **Frees cold cache** only under real memory pressure, or when you press the button.
 - **Shows what holds your memory**, including dev servers that outlived their
   terminal, so you can stop them yourself.
+- **Clears temp files held in RAM** that nothing uses any more, every 6 hours.
 
 The bar shows available memory (`󰍛 13G`). No root is needed.
 
@@ -36,6 +37,24 @@ Stopping is one `SIGTERM`, never a forced kill, and nothing is ever typed into
 Claude. The conversation stays on disk. Text sitting in the input box is saved first
 and shown on the **Stopped** list: plain terminal text cannot tell a draft from a
 grey suggestion, and Claude does not restore it on resume.
+
+## Temp files in RAM
+
+`/tmp` and `/run/user/<uid>` live in memory. systemd only empties `/tmp` of what was
+left untouched for 10 days, and the rest goes at logout, so on a laptop that only
+sleeps they fill up: a few GB in a week. Every 6 hours (with **Auto-stop** on) the
+timer removes:
+
+| What | When |
+|---|---|
+| Claude scratchpads and task output (`/tmp/claude-<uid>`) | untouched for 2 days, and not a running session's |
+| Big caches in `/tmp` (50 MB or more) | untouched for 2 days |
+| Log folders of Omarchy shells (`quickshell/by-id`) | their shell is no longer running |
+
+Nothing goes while a process uses it: as its working folder, its program, an open
+file or a mapped library. Links, sockets, pipes and mounts are never removed or
+followed, and a `/tmp` folder with a socket or pipe inside stays. Every sweep is
+written to `history.jsonl`. `memkeeper sweep --dry-run` shows what would go.
 
 ## What it deliberately does not do
 
@@ -67,6 +86,7 @@ memkeeper stop-idle               stop every session idle over an hour that may 
 memkeeper resume <session-id>     bring a stopped session back
 memkeeper keep <session-id> [--off]
 memkeeper reclaim                 free cold cache now
+memkeeper sweep [--dry-run]       clear unused temp files in RAM now
 memkeeper config [set KEY VALUE]
 ```
 

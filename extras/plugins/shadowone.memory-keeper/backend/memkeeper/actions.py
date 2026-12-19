@@ -10,7 +10,7 @@ import os
 import re
 import shlex
 
-from . import meminfo, sessions
+from . import meminfo, sessions, sweep
 from . import state as st
 from .procs import Table, alive
 
@@ -201,6 +201,14 @@ def stop_leftover(env, pid, start):
 
 # ------------------------------------------------------------ reclaim
 
+def sweep_now(env, dry_run=False):
+    live = {s["sessionId"] for s in sessions.load(env, Table(env.proc))}
+    result = sweep.sweep(env, live, dry_run)
+    if not dry_run:
+        sweep.mark_run(env.wall())
+    return result
+
+
 def do_reclaim(env, max_bytes, reason):
     before = meminfo.read(env.proc)
     asked, error = meminfo.reclaim(env.app_slice, max_bytes)
@@ -273,9 +281,15 @@ def tick(env, dry_run=False):
         level, reasons = meminfo.level(mem, cfg)
     if cfg["auto"] and meminfo.should_reclaim(level, mem, cfg) and not dry_run:
         reclaimed = do_reclaim(env, AUTO_RECLAIM_BYTES, "pressure-" + level)
+    swept = None
+    if cfg["auto"] and sweep.due(wall):
+        # Sessions stopped just above still count as running here; the next sweep takes their folders.
+        swept = sweep.sweep(env, {s["sessionId"] for s in found}, dry_run)
+        if not dry_run:
+            sweep.mark_run(wall)
     notify_after_tick(env, stopped, level, wall, dry_run)
     return {"kind": "tick", "dryRun": dry_run, "auto": cfg["auto"], "level": level, "reasons": reasons, "limitSeconds": limit,
-            "sessions": report, "stopped": stopped, "reclaim": reclaimed}
+            "sessions": report, "stopped": stopped, "reclaim": reclaimed, "sweep": swept}
 
 
 # ------------------------------------------------------------ scan

@@ -28,6 +28,10 @@ class FakeEnv(st.Env):
         self.app_slice = os.path.join(tmp, "app.slice")
         self.view_file = os.path.join(tmp, "view.json")
         self.sessions_dir = os.path.join(tmp, "sessions")
+        # Never the real /tmp or runtime dir: a tick sweeps them.
+        self.tmp_dir = os.path.join(tmp, "tmpfs")
+        self.runtime_dir = os.path.join(tmp, "run")
+        os.makedirs(self.tmp_dir)
         os.makedirs(self.proc)
         os.makedirs(self.app_slice)
         os.makedirs(self.sessions_dir)

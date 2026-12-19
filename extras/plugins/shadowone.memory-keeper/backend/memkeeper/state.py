@@ -145,6 +145,8 @@ class Env:
         self.app_slice = "/sys/fs/cgroup/user.slice/user-%d.slice/user@%d.service/app.slice" % (self.uid, self.uid)
         self.view_file = os.path.join(_xdg("XDG_CONFIG_HOME", ".config"), "herdr-app", "view.json")
         self.sessions_dir = os.path.join(home(), ".claude", "sessions")
+        self.tmp_dir = "/tmp"
+        self.runtime_dir = os.environ.get("XDG_RUNTIME_DIR") or "/run/user/%d" % self.uid
 
     def wall(self):
         return time.time()

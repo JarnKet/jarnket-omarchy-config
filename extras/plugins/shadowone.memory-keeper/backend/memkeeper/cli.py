@@ -28,6 +28,16 @@ def _tick_text(t):
     lines.extend("  stopped %s" % r["name"] if r["ok"] else "  could not stop %s: %s" % (r["name"], r["error"]) for r in t["stopped"])
     if t["reclaim"]:
         lines.append("  reclaimed cold cache: asked %s" % actions.human(t["reclaim"]["askedBytes"]))
+    if t.get("sweep"):
+        lines.append(_sweep_text(t["sweep"], "  "))
+    return "\n".join(lines)
+
+
+def _sweep_text(r, indent=""):
+    verb = "would remove" if r["dryRun"] else "removed"
+    lines = ["%stemp sweep: %s %d, %s" % (indent, verb, len(r["removed"]), actions.human(r["freedBytes"]))]
+    lines.extend("%s  %-8s %8s  %s" % (indent, x["kind"], actions.human(x["bytes"]), x["path"]) for x in r["removed"])
+    lines.extend("%s  could not remove %s: %s" % (indent, x["path"], x["error"]) for x in r["failed"])
     return "\n".join(lines)
 
 
@@ -75,6 +85,9 @@ def parser():
     k.add_argument("session")
     k.add_argument("--off", action="store_true")
     sub.add_parser("reclaim", help="drop cold file cache of the user's apps").add_argument("--json", action="store_true")
+    w = sub.add_parser("sweep", help="remove temp files in RAM that nothing uses (the timer does this every 6 h)")
+    w.add_argument("--dry-run", action="store_true", help="say what would go, remove nothing")
+    w.add_argument("--json", action="store_true")
     l = sub.add_parser("stop-process", help="stop a process from the leftovers list")
     l.add_argument("pid", type=int)
     l.add_argument("start", type=int)
@@ -129,6 +142,10 @@ def main(argv):
             data = actions.tick(env, args.dry_run)
             _show(data, args.json, _tick_text(data))
             return EXIT_OK
+        if args.cmd == "sweep":
+            data = actions.sweep_now(env, args.dry_run)
+            _show(data, args.json, _sweep_text(data))
+            return EXIT_OK if data["ok"] else EXIT_FAILED
         if args.cmd == "stop":
             data = actions.stop_manual(env, args.session)
             return _result(data, args.json, "stopped %s" % data.get("name"))
