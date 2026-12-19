@@ -82,3 +82,4 @@ portable	.config/omarchy/icons
 device	.local/bin/battery-saver-guard
 device	.config/systemd/user/battery-saver-guard.service
 portable	.config/mpv/mpv.conf
+personal	.config/wireplumber/wireplumber.conf.d/dg09-prefer-sbc.conf
