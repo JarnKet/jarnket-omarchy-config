@@ -316,6 +316,21 @@ herdr/
   sources.sh       fetching the mods and making or applying the patches
 ```
 
+### Presenter remote (Deli MA110)
+
+The Deli MA110's USB dongle ("TianCP LaserPen", `4e01:2311`) sends Volume
+Up/Down on Next/Prev and Tab / Ctrl+P on its volume buttons.
+[extras/udev/70-deli-ma110-presenter.hwdb](extras/udev/70-deli-ma110-presenter.hwdb)
+remaps them for that device only: Next/Prev become Page Down/Up, the volume
+buttons change the volume. Install it once:
+
+```bash
+sudo install -m 0644 extras/udev/70-deli-ma110-presenter.hwdb /etc/udev/hwdb.d/
+sudo systemd-hwdb update && sudo udevadm trigger
+```
+
+Re-plug the dongle afterwards. Delete the file and run the same two commands to undo.
+
 ### Faster sleep and wake (ThinkPad T14s Gen 6)
 
 `device/thinkpad-t14s-gen-6/root/` holds system files the normal installer
