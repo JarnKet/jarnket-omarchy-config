@@ -319,18 +319,18 @@ herdr/
 ### Presenter remote (Deli MA110)
 
 The Deli MA110's USB dongle ("TianCP LaserPen", `4e01:2311`) sends Volume
-Up/Down on Next/Prev, Tab / Enter on its volume buttons and Ctrl+P on the
-slideshow button.
+Up/Down on its ^ / v buttons.
 [extras/udev/70-deli-ma110-presenter.hwdb](extras/udev/70-deli-ma110-presenter.hwdb)
-remaps them for that device only: Next/Prev become Page Down/Up, the volume
-buttons change the volume and the slideshow button sends F5. Install it once:
+makes them Page Down/Up for that device only. The other buttons keep their
+PowerPoint keys (pen = Ctrl+P, side square = Tab, side speaker = Enter; the
+laser sends nothing). Install it once:
 
 ```bash
 sudo install -m 0644 extras/udev/70-deli-ma110-presenter.hwdb /etc/udev/hwdb.d/
-sudo systemd-hwdb update && sudo udevadm trigger
+sudo systemd-hwdb update && sudo udevadm control --reload
 ```
 
-Re-plug the dongle afterwards. Delete the file and run the same two commands to undo.
+Then re-plug the dongle. Delete the file and run the same commands to undo.
 
 ### Faster sleep and wake (ThinkPad T14s Gen 6)
 
