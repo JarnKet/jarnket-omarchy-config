@@ -24,7 +24,9 @@ Panel {
   readonly property string stateDir: home + "/.local/state/ask-claude"
   readonly property int staleAfterMs: 30 * 60 * 1000
 
-  readonly property color fg: root.barForeground
+  // The card's own text color, never barForeground: that one is for the bar icon,
+  // and Bar Folder turns it into the popup background while the panel is open.
+  readonly property color fg: Commons.Color.popups.text
   readonly property color dim: Qt.darker(fg, 1.6)
   readonly property bool busy: proc.running
   readonly property real maxConversationHeight: Math.max(Style.space(160),
