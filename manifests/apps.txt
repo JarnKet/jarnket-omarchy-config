@@ -13,6 +13,5 @@ bun                             # JavaScript runtime
 pnpm                            # Node package manager
 go                              # Go toolchain
 wrangler                        # Cloudflare Workers CLI
-gws                             # git workspaces helper (AUR)
 qemu-img                        # disk image tool
 rnote                           # Rnote: handwritten notes, works with the touchscreen
