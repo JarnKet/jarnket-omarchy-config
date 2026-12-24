@@ -525,6 +525,9 @@ plugin_setup() {
     # looked like the network icon beside it. Its root helper is still yours
     # to install (see the end of this step).
     run git -C "$dir" apply "$REPO_DIR/extras/patches/io.github.imargorsi.hotspot-BarWidget.qml.diff"
+    # Turning the hotspot off also deletes its NetworkManager profile, which
+    # otherwise makes `omarchy dns` stop halfway. Carries the new checksum too.
+    run git -C "$dir" apply "$REPO_DIR/extras/patches/io.github.imargorsi.hotspot-stop-deletes-profile.diff"
     ;;
   esac
 }

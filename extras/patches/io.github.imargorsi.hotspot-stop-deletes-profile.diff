@@ -1,0 +1,27 @@
+diff --git i/bin/share-internet w/bin/share-internet
+index 29af1c6..0574ab3 100755
+--- i/bin/share-internet
++++ w/bin/share-internet
+@@ -314,6 +314,9 @@ do_stop() {
+ 
+     log "Stopping hotspot"
+     nmcli connection down "$CONN_NAME" >/dev/null 2>&1 || true
++    # start writes a fresh profile each time. A leftover one makes `omarchy dns`
++    # stop halfway: method=shared rejects ipv4.dns.
++    nmcli connection delete "$CONN_NAME" >/dev/null 2>&1 || true
+ 
+     if [[ -n "$wifi_if" ]] && have_ufw; then
+         log "Removing firewall rules"
+diff --git i/install.sh w/install.sh
+index 2121c5e..2f43ecf 100755
+--- i/install.sh
++++ w/install.sh
+@@ -17,7 +17,7 @@
+ #   sha256sum bin/share-internet io.github.imargorsi.hotspot.policy
+ set -euo pipefail
+ 
+-HELPER_SHA256="fb8bc9a5e37ffdec17027a7899fbd9318da0c65e072aba5f8ef12bde291ff677"
++HELPER_SHA256="3d3495347cbc1f9fc52ff318e4b71f2ee8b79bddc63dacf21972a06cdf0b7a5b"
+ POLICY_SHA256="38f29279d351244eab33f40f2fc7750f1d80bd8a030e32ad77547f104dba5f14"
+ 
+ # Runs as root. Receives everything as arguments: it must not read anything

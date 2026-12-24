@@ -226,7 +226,10 @@ stay installed.
   for sudo). While it's on, the laptop can't join another Wi-Fi network. My
   [patch](extras/patches/io.github.imargorsi.hotspot-BarWidget.qml.diff) swaps its
   Wi-Fi icon for a hotspot icon, slashed while off, so it doesn't look like the
-  network icon beside it; `install.sh` applies it.
+  network icon beside it. A
+  [second patch](extras/patches/io.github.imargorsi.hotspot-stop-deletes-profile.diff)
+  deletes the hotspot's network profile when you turn it off, because a leftover one
+  makes `omarchy dns` stop halfway. `install.sh` applies both.
 - **Memory Keeper** does act on its own: every 5 minutes while awake it stops Claude
   Code sessions left idle for 12 hours (sooner when memory is short; sleep doesn't
   count). Busy, waiting and on-screen sessions, and ones running something, are left
