@@ -223,7 +223,7 @@ Panel {
     WidgetButton {
       anchors.fill: parent
       bar: root.bar
-      text: root.barGlyph + "  " + root.barLabel
+      text: root.barGlyph + " " + root.barLabel
       tooltipText: Model.barTooltip(root.mem, root.level)
       active: root.level !== "ok"
       onPressed: function(buttonCode) { root.handleBarPress(buttonCode) }
